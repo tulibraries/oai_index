@@ -1,9 +1,26 @@
 # frozen_string_literal: true
 
-require "coveralls"
-Coveralls.wear!
-
 require "bundler/setup"
+require "simplecov"
+require "simplecov-lcov"
+
+SimpleCov::Formatter::LcovFormatter.config do |config|
+  config.report_with_single_file = true
+  config.single_report_path = "coverage/lcov/app.lcov"
+end
+
+SimpleCov.formatter = SimpleCov::Formatter::MultiFormatter.new([
+  SimpleCov::Formatter::HTMLFormatter,
+  SimpleCov::Formatter::LcovFormatter
+])
+
+SimpleCov.start do
+  # Traject loads indexer configuration using instance_eval.
+  enable_coverage :eval
+  add_filter "/spec/"
+  track_files "lib/**/*.rb"
+end
+
 require "oai_index"
 
 RSpec.configure do |config|
