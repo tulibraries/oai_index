@@ -5,7 +5,7 @@ require "traject/indexer/nokogiri_indexer"
 RSpec.describe "Traject configuration" do
   let(:indexer) { Traject::Indexer::NokogiriIndexer.new }
   let(:settings) {
-    indexer.load_config_file("lib/oai_index/indexer_config.rb")
+    indexer.load_config_file(File.expand_path("../../lib/oai_index/indexer_config.rb", __dir__))
     indexer.settings
   }
 
